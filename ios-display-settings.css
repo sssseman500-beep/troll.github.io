@@ -1,0 +1,45 @@
+/* ios-display-settings.css — переменные safe-area и настройки отображения */
+
+:root {
+  /* Fallback-значения, если env(safe-area-inset-*) вернёт 0 */
+  --ios-safe-top-fallback: 59px;
+  --ios-safe-bottom-fallback: 34px;
+  --ios-safe-left-fallback: 0px;
+  --ios-safe-right-fallback: 0px;
+
+  /* Размеры приложения */
+  --ios-app-width: 393px;
+  --ios-app-height: 852px;
+  --ios-app-height-fallback: 852px;
+
+  /* Отступы */
+  --ios-page-horizontal-padding: 16px;
+  --ios-bottom-bar-horizontal-padding: 16px;
+  --ios-bottom-bar-bottom-padding: 8px;
+}
+
+/* В standalone-режиме iOS не даёт отступы автоматически */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Скрываем выделение и подсветку тапов */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Убираем "телефонные" ссылки, которые iOS может создавать из номеров */
+a[href^="tel"] {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Дополнительно на случай Dynamic Island */
+@media (display-mode: standalone) {
+  body {
+    background: #000;
+  }
+}
